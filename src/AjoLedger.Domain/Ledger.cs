@@ -27,7 +27,10 @@ public class LedgerEntry
 
 public class LedgerTransaction
 {
+    public Guid Id { get; } = Guid.NewGuid();
     public IReadOnlyList<LedgerEntry> Entries { get; }
+    public Guid? ReversesTransactionId { get; }
+    public string? Reason { get; }
 
     public LedgerTransaction(IEnumerable<LedgerEntry> entries)
     {
@@ -48,5 +51,27 @@ public class LedgerTransaction
         }
 
         Entries = lines.AsReadOnly();
+    }
+
+    private LedgerTransaction(IEnumerable<LedgerEntry> entries, Guid reversesId, string reason)
+        : this(entries)
+    {
+        ReversesTransactionId = reversesId;
+        Reason = reason;
+    }
+
+    public LedgerTransaction Reverse(string reason)
+    {
+        if (string.IsNullOrWhiteSpace(reason))
+        {
+            throw new ArgumentException("A reversal needs a reason", nameof(reason));
+        }
+
+        var swapped = Entries.Select(e => new LedgerEntry(
+            e.AccountId,
+            e.Direction == EntryDirection.Debit ? EntryDirection.Credit : EntryDirection.Debit,
+            e.Amount));
+
+        return new LedgerTransaction(swapped, Id, reason);
     }
 }
