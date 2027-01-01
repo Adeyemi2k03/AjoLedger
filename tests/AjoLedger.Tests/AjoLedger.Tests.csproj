@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AjoLedger.Domain\AjoLedger.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AjoLedger.Infrastructure\AjoLedger.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

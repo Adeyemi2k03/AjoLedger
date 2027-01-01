@@ -26,6 +26,11 @@ public class Group
 
     public IReadOnlyList<Member> Members => _members.AsReadOnly();
 
+    // used by EF Core when loading a saved group
+    private Group()
+    {
+        Name = null!;
+    }
     public Group(Guid organizerId, string name, Money contribution, Frequency frequency, PayoutOrder payoutOrder, int size)
     {
         if (string.IsNullOrWhiteSpace(name))
