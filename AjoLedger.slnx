@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AjoLedger.Domain/AjoLedger.Domain.csproj" />
+    <Project Path="src/AjoLedger.Infrastructure/AjoLedger.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AjoLedger.Tests/AjoLedger.Tests.csproj" />
