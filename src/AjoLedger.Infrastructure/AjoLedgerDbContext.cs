@@ -27,8 +27,15 @@ public class AjoLedgerDbContext(DbContextOptions<AjoLedgerDbContext> options) : 
                 money.Property(m => m.Currency).HasColumnName("contribution_currency");
             });
 
-            // members get their own table in the next step
-            group.Ignore(g => g.Members);
+            group.OwnsMany(g => g.Members, member =>
+            {
+                member.ToTable("members");
+                member.WithOwner().HasForeignKey("GroupId");
+                member.Property<Guid>("GroupId").HasColumnName("group_id");
+                member.Property(m => m.UserId).HasColumnName("user_id").ValueGeneratedNever();
+                member.Property(m => m.Role).HasColumnName("role").HasConversion<string>();
+                member.HasKey("GroupId", nameof(Member.UserId));
+            });
         });
     }
 }

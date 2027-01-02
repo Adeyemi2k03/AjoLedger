@@ -74,6 +74,34 @@ namespace AjoLedger.Infrastructure.Migrations
 
                     b.ToTable("groups", (string)null);
                 });
+
+            modelBuilder.Entity("AjoLedger.Domain.Group", b =>
+                {
+                    b.OwnsMany("AjoLedger.Domain.Member", "Members", b1 =>
+                        {
+                            b1.Property<Guid>("GroupId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("group_id");
+
+                            b1.Property<Guid>("UserId")
+                                .HasColumnType("uuid")
+                                .HasColumnName("user_id");
+
+                            b1.Property<string>("Role")
+                                .IsRequired()
+                                .HasColumnType("text")
+                                .HasColumnName("role");
+
+                            b1.HasKey("GroupId", "UserId");
+
+                            b1.ToTable("members", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("GroupId");
+                        });
+
+                    b.Navigation("Members");
+                });
 #pragma warning restore 612, 618
         }
     }
